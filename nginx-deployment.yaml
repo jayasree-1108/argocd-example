@@ -1,0 +1,17 @@
+apiVersion: apps/v1
+kind: Deployment # deployment in kubernetes is a collection of a POD's
+metadata:
+  name: nginx-deployment
+spec:
+  replicas: 5 # will have original name
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx # will have common name
+    spec:
+      containers: 
+      - name: nginx-container
+        image: nginx:latest
