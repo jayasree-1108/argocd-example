@@ -2,6 +2,7 @@ apiVersion: apps/v1
 kind: Deployment # deployment in kubernetes is a collection of a POD's
 metadata:
   name: nginx-deployment
+  namespace: default
 spec:
   replicas: 5 # will have original name
   selector:
